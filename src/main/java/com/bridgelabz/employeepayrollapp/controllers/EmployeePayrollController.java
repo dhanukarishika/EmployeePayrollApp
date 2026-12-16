@@ -1,9 +1,9 @@
-
 package com.bridgelabz.employeepayrollapp.controllers;
 
 import com.bridgelabz.employeepayrollapp.dto.EmployeePayrollDTO;
 import com.bridgelabz.employeepayrollapp.dto.ResponseDTO;
 import com.bridgelabz.employeepayrollapp.model.EmployeePayrollData;
+import com.bridgelabz.employeepayrollapp.services.IEmployeePayrollService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,10 +12,18 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/employeepayrollservice")
 public class EmployeePayrollController {
 
+    private final IEmployeePayrollService service;
+
+    public EmployeePayrollController(
+            IEmployeePayrollService service) {
+        this.service = service;
+    }
+
     @GetMapping({"", "/", "/get"})
     public ResponseEntity<ResponseDTO> getEmployeePayrollData() {
+
         EmployeePayrollData employee =
-                new EmployeePayrollData(1, new EmployeePayrollDTO("Lisa", 2000));
+                service.getEmployeePayrollData();
 
         return ResponseEntity.ok(
                 new ResponseDTO("Get Call Success", employee));
@@ -26,7 +34,7 @@ public class EmployeePayrollController {
             @PathVariable int empId) {
 
         EmployeePayrollData employee =
-                new EmployeePayrollData(empId, new EmployeePayrollDTO("Lisa", 2000));
+                service.getEmployeePayrollDataById(empId);
 
         return ResponseEntity.ok(
                 new ResponseDTO("Get Call Success", employee));
@@ -36,7 +44,8 @@ public class EmployeePayrollController {
     public ResponseEntity<ResponseDTO> addEmployeePayrollData(
             @RequestBody EmployeePayrollDTO dto) {
 
-        EmployeePayrollData employee =new EmployeePayrollData(1, dto);
+        EmployeePayrollData employee =
+                service.createEmployeePayrollData(dto);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ResponseDTO(
@@ -47,18 +56,20 @@ public class EmployeePayrollController {
     public ResponseEntity<ResponseDTO> updateEmployeePayrollData(
             @RequestBody EmployeePayrollDTO dto) {
 
-        EmployeePayrollData employee =new EmployeePayrollData(1, dto);
+        EmployeePayrollData employee =
+                service.updateEmployeePayrollData(dto);
 
-        return ResponseEntity.ok(
-                new ResponseDTO(
-                        "Updated Employee Payroll Data", employee));
+        return ResponseEntity.ok(new ResponseDTO(
+                "Updated Employee Payroll Data", employee));
     }
 
     @DeleteMapping("/delete/{empId}")
     public ResponseEntity<ResponseDTO> deleteEmployeePayrollData(
             @PathVariable int empId) {
 
-        return ResponseEntity.ok(
-                new ResponseDTO("Deleted Employee Payroll Data", empId));
+        service.deleteEmployeePayrollData(empId);
+
+        return ResponseEntity.ok(new ResponseDTO(
+                "Deleted Employee Payroll Data", empId));
     }
 }
