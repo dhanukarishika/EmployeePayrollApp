@@ -1,187 +1,135 @@
-# EmployeePayrollApp
+# Employee Payroll App
 
-A beginner-friendly **Spring Boot REST API** for managing employee records, built for the BridgeLabz assignment.
-Records are kept **in memory using an `ArrayList`** (no database yet), so all data is lost when the application stops.
+A Spring Boot REST API application developed as part of the BridgeLabz Java Full Stack Development training program.
 
-## Technologies
+**Developer:** Rishika Dhanuka
 
-| Technology | Purpose |
-|---|---|
-| Java 17 | Programming language |
-| Spring Boot 3.5.0 | Framework (Spring Web + Validation) |
-| Maven | Build tool |
-| JUnit 5 | Unit tests |
-| Mockito | Fake (mock) objects in controller tests |
+## Project Overview
 
-## Use cases covered
+The Employee Payroll App provides REST APIs for managing employee payroll records using a layered architecture, dependency injection, DTOs, validation, exception handling and in-memory storage.
 
-| Section | Use case | What was built | Git branch |
-|---|---|---|---|
-| 1 | UC1 | Project setup: `pom.xml`, dependencies, `application.properties`, folder structure | `feature/section1-uc1-project-setup` |
-| 1 | UC2 | REST controller with GET, GET by id, POST, PUT by id, DELETE using `ResponseEntity` | `feature/section1-uc2-rest-controller` |
-| 2 | UC1 | `EmployeePayrollDTO`, `EmployeePayrollModel`, `ResponseDTO` | `feature/section2-uc1-dto-model` |
-| 2 | UC2 | `EmployeePayrollService`, logic moved out of the controller, constructor injection | `feature/section2-uc2-service-layer` |
-| 2 | UC3 | `ArrayList` storage, full CRUD, 404 / 400 handling | `feature/section2-uc3-in-memory-storage` |
-| - | Docs | This README and a CURL test script | `feature/docs-readme` |
+## Technologies Used
 
-## Project structure
+- Java 17
+- Spring Boot 3.5.0
+- Maven
+- Spring Web
+- Spring Data JPA
+- MySQL
+- Jakarta Bean Validation
+- JUnit 5 and Mockito
+- Git and GitHub
+- CURL
 
-```
-EmployeePayrollApp/
-├── pom.xml
-├── README.md
-├── curl-tests.sh
-└── src
-    ├── main
-    │   ├── java/com/bridgelabz/employeepayrollapp
-    │   │   ├── EmployeePayrollAppApplication.java
-    │   │   ├── controller/EmployeePayrollController.java
-    │   │   ├── dto/EmployeePayrollDTO.java
-    │   │   ├── dto/ResponseDTO.java
-    │   │   ├── exception/EmployeePayrollNotFoundException.java
-    │   │   ├── exception/GlobalExceptionHandler.java
-    │   │   ├── model/EmployeePayrollModel.java
-    │   │   └── service/EmployeePayrollService.java
-    │   └── resources/application.properties
-    └── test/java/com/bridgelabz/employeepayrollapp
-        ├── EmployeePayrollAppApplicationTests.java
-        ├── controller/EmployeePayrollControllerTest.java
-        ├── dto/EmployeePayrollDTOTest.java
-        ├── dto/ResponseDTOTest.java
-        ├── model/EmployeePayrollModelTest.java
-        └── service/EmployeePayrollServiceTest.java
-```
+## Use Cases
 
-## How the layers work
+| Use Case | Description | Feature Branch |
+|---|---|---|
+| UC1 | Spring Boot project setup and dependencies | feature/UC1-ProjectSetup |
+| UC2 | MySQL configuration and REST controller | feature/UC2-RestController |
+| UC3 | DTO, data model and structured responses | feature/UC3-DTOModel |
+| UC4 | Service layer and dependency injection | feature/UC4-ServiceLayer |
+| UC5 | In-memory CRUD, validation and exception handling | feature/UC5-InMemoryStorage |
 
-```
-Client (CURL / Postman)  ->  Controller  ->  Service  ->  ArrayList
-                         <-  ResponseDTO <-
+## Project Architecture
+
+```text
+com.bridgelabz.employeepayrollapp
+├── EmployeePayrollAppApplication.java
+├── controllers
+│   └── EmployeePayrollController.java
+├── dto
+│   ├── EmployeePayrollDTO.java
+│   └── ResponseDTO.java
+├── exceptions
+│   ├── EmployeePayrollNotFoundException.java
+│   └── GlobalExceptionHandler.java
+├── model
+│   └── EmployeePayrollData.java
+└── services
+    ├── IEmployeePayrollService.java
+    └── EmployeePayrollService.java
 ```
 
-- **Controller**: receives the HTTP request and returns a `ResponseEntity<ResponseDTO>`. No business logic.
-- **Service**: all the logic (create, read, update, delete, "id not found").
-- **DTO**: data coming from the client, with validation rules.
-- **Model**: the object stored in the list (DTO data + `id`).
-- **GlobalExceptionHandler**: converts errors into clean JSON with the right status code.
+## REST API Endpoints
 
-## Endpoints
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /employeepayrollservice/get | Retrieve all employees |
+| GET | /employeepayrollservice/get/{empId} | Retrieve employee by ID |
+| POST | /employeepayrollservice/create | Create employee |
+| PUT | /employeepayrollservice/update/{empId} | Update employee |
+| DELETE | /employeepayrollservice/delete/{empId} | Delete employee |
 
-Base path: `/employeepayrollservice`
+## Running the Application
 
-| Method | URL | Description | Success | Errors |
-|---|---|---|---|---|
-| GET | `/employeepayrollservice/get` | Get all records | 200 | - |
-| GET | `/employeepayrollservice/get/{id}` | Get one record | 200 | 404 id not found, 400 id is not a number |
-| POST | `/employeepayrollservice/create` | Create a record | 201 | 400 invalid / missing body |
-| PUT | `/employeepayrollservice/update/{id}` | Update a record | 200 | 404 id not found, 400 invalid body |
-| DELETE | `/employeepayrollservice/delete/{id}` | Delete a record | 200 | 404 id not found |
-
-### Request body (POST and PUT)
-
-```json
-{"name":"Asha","salary":50000.0}
-```
-
-Validation rules:
-
-- `name`: must not be blank and must have at least 3 characters
-- `salary`: must be greater than 0
-
-### Response body
-
-Every response has the same shape:
-
-```json
-{
-  "message": "Created successfully",
-  "data": { "id": 1 }
-}
-```
-
-## Setup and run
-
-Requirements: **JDK 17 or newer** and **Maven 3.9+** (or an IDE such as IntelliJ / VS Code that can run Maven).
+Clone the repository and switch to the development branch.
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/dhanukarishika/EmployeePayrollApp.git
 cd EmployeePayrollApp
+git switch develop
+```
+
+Create the MySQL database.
+
+```sql
+CREATE DATABASE IF NOT EXISTS payroll_service;
+```
+
+Configure database credentials using environment variables.
+
+```bash
+export DB_USERNAME=root
+read -s "DB_PASSWORD?Enter MySQL password: "
+export DB_PASSWORD
+echo
+```
+
+Run the application.
+
+```bash
+mvn clean test
 mvn spring-boot:run
 ```
 
-The server starts on `http://localhost:8080`.
+The application runs on port 8080.
 
-## Run the tests
-
-```bash
-mvn test
-```
-
-The tests cover:
-
-- **Controller**: with a Mockito mock of the service and MockMvc (positive cases, invalid input, missing ids, bad JSON, text instead of a number).
-- **Service**: create / read / update / delete on the ArrayList, increasing ids, and the "not found" exception.
-- **DTO**: validation rules for valid and invalid data, getters and setters.
-- **Model** and **ResponseDTO**: constructors, getters and setters.
-
-## CURL testing
-
-Start the application first, then run these commands in a second terminal (Git Bash, Linux or macOS terminal).
-On Windows CMD/PowerShell use `curl.exe` and write the JSON with escaped quotes, or just use Git Bash.
+## Sample API Request
 
 ```bash
-# 1. POST - create a record
-curl -i -X POST http://localhost:8080/employeepayrollservice/create \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Asha","salary":50000.0}'
-
-# 2. GET all records
-curl -i http://localhost:8080/employeepayrollservice/get
-
-# 3. GET record by id
-curl -i http://localhost:8080/employeepayrollservice/get/1
-
-# 4. PUT - update record with id 1
-curl -i -X PUT http://localhost:8080/employeepayrollservice/update/1 \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Asha Rao","salary":65000.0}'
-
-# 5. DELETE record with id 1
-curl -i -X DELETE http://localhost:8080/employeepayrollservice/delete/1
-
-# 6. Invalid input -> 400 Bad Request with the list of problems
-curl -i -X POST http://localhost:8080/employeepayrollservice/create \
-  -H "Content-Type: application/json" \
-  -d '{"name":"","salary":-100.0}'
-
-# 7. Nonexistent id -> 404 Not Found
-curl -i http://localhost:8080/employeepayrollservice/get/99
-curl -i -X DELETE http://localhost:8080/employeepayrollservice/delete/99
-
-# 8. Extra checks: broken JSON and a text id -> 400
-curl -i -X POST http://localhost:8080/employeepayrollservice/create -H "Content-Type: application/json" -d '{ not json'
-curl -i http://localhost:8080/employeepayrollservice/get/abc
+curl -X POST \
+-H "Content-Type: application/json" \
+-d '{"name":"Rishika","salary":50000}' \
+http://localhost:8080/employeepayrollservice/create
 ```
 
-The same commands are in `curl-tests.sh` (`bash curl-tests.sh`).
+## Testing
 
-## Git branching strategy
+The application includes automated tests covering the application context, REST controller, service layer, data model and response DTO.
 
-```
-main
- └── develop
-      ├── feature/section1-uc1-project-setup
-      ├── feature/section1-uc2-rest-controller
-      ├── feature/section2-uc1-dto-model
-      ├── feature/section2-uc2-service-layer
-      ├── feature/section2-uc3-in-memory-storage
-      └── feature/docs-readme
+```bash
+mvn clean test
 ```
 
-For every use case: a feature branch is created from `develop`, the code and its tests are written, `mvn test` is run,
-the work is committed, and the branch is merged back into `develop`. The next use case starts from the updated `develop`.
+## Storage
 
-## Notes
+Employee records are currently maintained in an in-memory ArrayList. MySQL connectivity is configured, but employee records are not persisted to database tables in these use cases.
 
-- Storage is an `ArrayList`, so restarting the application clears the data. MySQL / JPA comes in a later assignment.
-- Ids are never reused after a delete.
+## Branching Strategy
+
+- main: Project documentation.
+- develop: Complete integrated implementation.
+- feature branches: Individual use case implementations.
+
+## Commit Convention
+
+```text
+[Rishika Dhanuka]: Description of implementation
+```
+
+## Author
+
+Rishika Dhanuka
+
+BridgeLabz — Java Full Stack Development
