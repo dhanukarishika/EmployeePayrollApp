@@ -3,15 +3,17 @@ package com.bridgelabz.employeepayrollapp.services;
 import com.bridgelabz.employeepayrollapp.dto.EmployeePayrollDTO;
 import com.bridgelabz.employeepayrollapp.model.EmployeePayrollData;
 
+import java.util.List;
+
 public interface IEmployeePayrollService {
 
-    EmployeePayrollData getEmployeePayrollData();
+    List<EmployeePayrollData> getAll();
 
-    EmployeePayrollData getEmployeePayrollDataById(int empId);
+    EmployeePayrollData getById(int id);
 
-    EmployeePayrollData createEmployeePayrollData(EmployeePayrollDTO dto);
+    EmployeePayrollData create(EmployeePayrollDTO dto);
 
-    EmployeePayrollData updateEmployeePayrollData(EmployeePayrollDTO dto);
+    EmployeePayrollData update(int id, EmployeePayrollDTO dto);
 
-    void deleteEmployeePayrollData(int empId);
+    EmployeePayrollData delete(int id);
 }
